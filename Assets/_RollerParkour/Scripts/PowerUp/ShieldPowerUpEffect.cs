@@ -1,4 +1,5 @@
-﻿using Player;
+﻿using Interfaces;
+using Player;
 using UnityEngine;
 
 namespace PowerUp
@@ -8,12 +9,12 @@ namespace PowerUp
     {
         public override void ApplyPowerUp(GameObject target)
         {
-            target.GetComponent<PlayerPowerUpManager>().HasSheild = true;
+            target.GetComponent<IShieldable>().EnableShield();
         }
 
         public override void RemovePowerUp(GameObject target)
         {
-            target.GetComponent<PlayerPowerUpManager>().HasSheild = false;
+            target.GetComponent<IShieldable>().DisableShield();
         }
     }
 }

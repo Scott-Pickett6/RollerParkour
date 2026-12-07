@@ -1,12 +1,13 @@
 ﻿using System;
+using Interfaces;
 using PowerUp;
 using UnityEngine;
 
 namespace Player
 {
-    public class PlayerPowerUpManager : MonoBehaviour
+    public class PlayerPowerUpManager : MonoBehaviour, IShieldable
     {
-        public bool HasSheild { get; set;}
+        bool hasShield;
         public ActiveTimedPowerUp ActiveTimedPowerUp { get; private set;}
         
         public void ApplyPowerUp(PowerUpEffect powerUpEffect)
@@ -20,9 +21,9 @@ namespace Player
 
         public bool ConsumedSheild()
         {
-            if (!HasSheild) return false;
+            if (!hasShield) return false;
             
-            HasSheild = false;
+            hasShield = false;
             if (ActiveTimedPowerUp != null && ActiveTimedPowerUp.TimedPowerUpEffect is ShieldPowerUpEffect)
             {
                 ActiveTimedPowerUp = null;
@@ -46,6 +47,16 @@ namespace Player
             
             ActiveTimedPowerUp.TimedPowerUpEffect.RemovePowerUp(gameObject);
             ActiveTimedPowerUp = null;
+        }
+
+        public void EnableShield()
+        {
+            hasShield = true;
+        }
+
+        public void DisableShield()
+        {
+            hasShield = false;
         }
     }
 }
