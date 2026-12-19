@@ -23,7 +23,7 @@ namespace SpawnSystem
             this.factory = factory;
             this.strategy = strategy;
             this.data = data;
-            currentRocketSpawnInterval = data.SpawnInterval;
+            currentRocketSpawnInterval = data.InitialSpawnInterval;
         }
         
         public void Init()
@@ -58,6 +58,9 @@ namespace SpawnSystem
             maxDistanceTraveled = distance;
 
             if (maxDistanceTraveled % data.DistanceIntervalForDifficultyIncrease != 0)
+                return;
+            
+            if(currentRocketSpawnInterval <= data.MinSpawnInterval)
                 return;
 
             currentRocketSpawnInterval *= data.IntervalMultiplier;

@@ -38,7 +38,7 @@ namespace SpawnSystem
             float zOffset = Mathf.Lerp(
                 minZOffset,
                 maxZOffset,
-                1f - (Random.value * Random.value * Random.value)
+                1f - (Random.value * Random.value)
             );
 
             Vector3 position = originTransform.position + new Vector3(xOffset, spawnHeight, zOffset);

@@ -6,24 +6,27 @@ namespace SpawnSystem
     public class RocketData : EntityData
     {
         [SerializeField]
-        float spawnInterval = 2f;
+        float initialSpawnInterval;
         [SerializeField]
-        float intervalMultiplier = 0.9f;
+        float intervalMultiplier;
         [SerializeField]
-        int distanceIntervalForDifficultyIncrease = 20;
+        float minSpawnInterval;
         [SerializeField]
-        float horizontalDistance = 20f;
+        int distanceIntervalForDifficultyIncrease;
         [SerializeField]
-        float minSpawnHeight = 0.5f;
+        float horizontalDistance;
         [SerializeField]
-        float maxSpawnHeight = 2.5f;
+        float minSpawnHeight;
         [SerializeField]
-        float minZOffset = -1f;
+        float maxSpawnHeight;
         [SerializeField]
-        float maxZOffset = 5f;
+        float minZOffset;
+        [SerializeField]
+        float maxZOffset;
         
-        public float SpawnInterval => spawnInterval;
+        public float InitialSpawnInterval => initialSpawnInterval;
         public float IntervalMultiplier => intervalMultiplier;
+        public float MinSpawnInterval => minSpawnInterval;
         public int DistanceIntervalForDifficultyIncrease => distanceIntervalForDifficultyIncrease;
         public float HorizontalDistance => horizontalDistance;
         public float MinSpawnHeight => minSpawnHeight;
